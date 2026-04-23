@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJM Agência de Viagens e Turismo</title>
+  <meta name="description" content="JJM Agência de Viagens e Turismo — vistos, bilhetes, reservas, seguros, transfers e pacotes personalizados com atendimento premium." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #11335A;
+      --blue: #2B5797;
+      --sky: #3A8CCF;
+      --white: #FFFFFF;
+      --cyan: #00C8E6;
+      --gold: #E7C76A;
+      --bg: #F4F7FB;
+      --text: #1B2330;
+      --muted: #5F6B7A;
+      --card: rgba(255,255,255,.82);
+      --border: rgba(17, 51, 90, 0.12);
+      --shadow: 0 20px 60px rgba(17, 51, 90, 0.12);
+      --radius: 24px;
+      --radius-sm: 18px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(58,140,207,.16), transparent 28%),
+        radial-gradient(circle at right top, rgba(0,200,230,.09), transparent 22%),
+        linear-gradient(180deg, #f7faff 0%, var(--bg) 100%);
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      background: rgba(255,255,255,.72);
+      border-bottom: 1px solid rgba(17, 51, 90, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--navy), var(--blue));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(17, 51, 90, 0.28);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::after {
+      content: "✈";
+      font-size: 1.15rem;
+      color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: .78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 26px;
+      align-items: center;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 10px 0;
+      opacity: .86;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after { transform: scaleX(1); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-btn {
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(17, 51, 90, 0.12);
+      background: var(--white);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(17, 51, 90, 0.08);
+    }
+
+    .menu-lines {
+      width: 18px;
+      height: 12px;
+      position: relative;
+    }
+
+    .menu-lines span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--navy);
+      transition: .25s ease;
+    }
+    .menu-lines span:nth-child(1){ top: 0; }
+    .menu-lines span:nth-child(2){ top: 5px; }
+    .menu-lines span:nth-child(3){ top: 10px; }
+
+    .menu-btn[aria-expanded="true"] .menu-lines span:nth-child(1){ transform: translateY(5px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] .menu-lines span:nth-child(2){ opacity: 0; }
+    .menu-btn[aria-expanded="true"] .menu-lines span:nth-child(3){ transform: translateY(-5px) rotate(-45deg); }
+
+    .desktop-cta {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: var(--white);
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(17, 51, 90, 0.22);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .desktop-cta:hover { transform: translateY(-1px); box-shadow: 0 18px 34px rgba(17, 51, 90, 0.28); }
+
+    .mobile-panel {
+      display: none;
+      padding: 0 0 18px;
+    }
+    .mobile-panel.open { display: block; }
+    .mobile-links {
+      display: grid;
+      gap: 10px;
+      padding: 18px 0 8px;
+    }
+    .mobile-links a {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(17, 51, 90, 0.08);
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .hero {
+      position: relative;
+      padding: 42px 0 22px;
+      overflow: hidden;
+    }
+
+    .hero-shell {
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.35);
+      background:
+        linear-gradient(90deg, rgba(17,51,90,.92) 0%, rgba(17,51,90,.78) 44%, rgba(17,51,90,.38) 70%, rgba(17,51,90,.20) 100%),
+        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height: 680px;
+      isolation: isolate;
+    }
+
+    .hero-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0,200,230,.22), transparent 28%),
+        radial-gradient(circle at 70% 25%, rgba(231,199,106,.15), transparent 22%),
+        linear-gradient(180deg, rgba(7, 18, 34, .15), rgba(7, 18, 34, .35));
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 30px;
+      padding: 28px;
+      min-height: 680px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      color: rgba(255,255,255,.94);
+      border: 1px solid rgba(255,255,255,.16);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-content {
+      color: var(--white);
+      max-width: 720px;
+    }
+
+    .hero h1 {
+      margin: 16px 0 16px;
+      font-size: clamp(2.15rem, 6vw, 4.8rem);
+      line-height: .96;
+      letter-spacing: -0.05em;
+      max-width: 12ch;
+      text-wrap: balance;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255,255,255,.92);
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      line-height: 1.7;
+      max-width: 62ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #6ae8ff);
+      color: #053041;
+      box-shadow: 0 18px 34px rgba(0, 200, 230, 0.28);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,.10);
+      color: var(--white);
+      border-color: rgba(255,255,255,.2);
+      backdrop-filter: blur(14px);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,.16); }
+
+    .hero-panel {
+      justify-self: end;
+      width: min(100%, 420px);
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 28px;
+      padding: 20px;
+      backdrop-filter: blur(18px);
+      color: var(--white);
+      box-shadow: 0 18px 40px rgba(0,0,0,.12);
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .travel-card {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.08));
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .travel-stat {
+      display: grid;
+      gap: 4px;
+    }
+    .travel-stat strong {
+      font-size: 1.9rem;
+      letter-spacing: -0.04em;
+    }
+    .travel-stat span {
+      color: rgba(255,255,255,.84);
+      font-size: .92rem;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .mini-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.08);
+      font-size: .95rem;
+    }
+
+    .mini-dot {
+      width: 12px; height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--cyan));
+      box-shadow: 0 0 0 4px rgba(255,255,255,.08);
+      flex: 0 0 auto;
+    }
+
+    .section {
+      padding: 70px 0;
+    }
+    .section-sm { padding: 54px 0; }
+
+    .section-head {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+      max-width: 760px;
+    }
+
+    .section-kicker {
+      color: var(--blue);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .78rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--navy);
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+    }
+
+    .section-copy {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+
+    .about-grid,
+    .services-grid,
+    .benefits-grid,
+    .steps-grid,
+    .testimonials-grid,
+    .contact-grid,
+    .stats-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .about-grid {
+      grid-template-columns: 1.2fr .8fr;
+      align-items: stretch;
+    }
+
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .about-main {
+      padding: 30px;
+    }
+
+    .about-side {
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      background:
+        linear-gradient(180deg, rgba(17,51,90,.96), rgba(43,87,151,.92));
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-side::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -60px;
+      top: -60px;
+      border-radius: 50%;
+      background: rgba(0,200,230,.16);
+      filter: blur(10px);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .feature {
+      padding: 16px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.6);
+      border: 1px solid rgba(17, 51, 90, 0.08);
+    }
+    .feature strong { display: block; color: var(--navy); margin-bottom: 4px; }
+    .feature span { color: var(--muted); font-size: .95rem; line-height: 1.5; }
+
+    .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .service-card,
+    .benefit-card,
+    .step-card,
+    .testimonial-card,
+    .contact-card,
+    .form-card,
+    .stat-card {
+      padding: 24px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(17, 51, 90, 0.08);
+      box-shadow: 0 12px 30px rgba(17, 51, 90, 0.06);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .service-card:hover,
+    .benefit-card:hover,
+    .step-card:hover,
+    .testimonial-card:hover,
+    .contact-card:hover,
+    .form-card:hover,
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(17, 51, 90, 0.10);
+      border-color: rgba(0, 200, 230, 0.22);
+    }
+
+    .icon-bubble {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(0,200,230,.14), rgba(43,87,151,.12));
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .service-card h3,
+    .benefit-card h3,
+    .step-card h3,
+    .testimonial-card h3,
+    .contact-card h3,
+    .form-card h3,
+    .stat-card h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .service-card p,
+    .benefit-card p,
+    .step-card p,
+    .testimonial-card p,
+    .contact-card p,
+    .stat-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .service-card {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .services-note {
+      margin-top: 18px;
+      display: inline-flex;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(17,51,90,.06);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .benefits-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .benefit-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .check {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), #87eaff);
+      color: #053041;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 10px 20px rgba(0,200,230,.18);
+    }
+
+    .steps-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .step-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .step-index {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: var(--white);
+      font-weight: 800;
+    }
+    .step-card:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 32px;
+      right: -12px;
+      width: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(0,200,230,.8), rgba(231,199,106,.8));
+      display: none;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 28px 18px;
+    }
+    .stat-number {
+      display: block;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .testimonials-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .quote {
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .testimonial-meta {
+      margin-top: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .testimonial-role {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: .92rem;
+      margin-top: 4px;
+    }
+
+    .contact-grid {
+      grid-template-columns: .95fr 1.05fr;
+      align-items: start;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin: 18px 0 0;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(17,51,90,.04);
+      border: 1px solid rgba(17, 51, 90, 0.08);
+      flex-wrap: wrap;
+    }
+    .contact-row strong { color: var(--navy); }
+    .contact-row span { color: var(--muted); font-size: .94rem; }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: #0FC15C;
+      color: var(--white);
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(15, 193, 92, .2);
+      transition: transform .2s ease;
+      white-space: nowrap;
+    }
+    .wa-btn:hover { transform: translateY(-2px); }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .field { display: grid; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: .94rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid rgba(17, 51, 90, 0.14);
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+      color: var(--text);
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(0,200,230,.7);
+      box-shadow: 0 0 0 4px rgba(0,200,230,.10);
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .success-message {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(15, 193, 92, 0.1);
+      border: 1px solid rgba(15, 193, 92, 0.18);
+      color: #0A6A34;
+      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    .footer {
+      padding: 34px 0 40px;
+      color: var(--white);
+      background:
+        linear-gradient(180deg, rgba(17,51,90,1), rgba(11,28,50,1));
+      margin-top: 18px;
+    }
+    .footer-grid {
+      display: grid;
+      gap: 22px;
+    }
+    .footer-brand p,
+    .footer-col p,
+    .footer small,
+    .footer a {
+      color: rgba(255,255,255,.82);
+    }
+    .footer h3, .footer h4 { margin: 0 0 14px; color: var(--white); }
+    .footer-links { display: grid; gap: 10px; }
+    .socials { display: flex; gap: 10px; flex-wrap: wrap; }
+    .socials a {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .footer-bottom {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: .92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 720px) {
+      .hero-grid { grid-template-columns: 1.25fr .75fr; padding: 42px; }
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-grid { grid-template-columns: .9fr 1.1fr; }
+      .footer-grid { grid-template-columns: 1.3fr .7fr .7fr; }
+      .nav-links { display: flex; }
+      .desktop-cta { display: inline-flex; }
+      .menu-btn { display: none; }
+      .mobile-panel { display: none !important; }
+    }
+
+    @media (max-width: 719px) {
+      .about-grid,
+      .benefits-grid,
+      .testimonials-grid,
+      .contact-grid,
+      .stats-grid,
+      .services-grid,
+      .steps-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-shell { min-height: auto; }
+      .hero-grid { min-height: auto; padding: 24px; }
+      .hero-panel { width: 100%; justify-self: stretch; }
+      .section { padding: 56px 0; }
+      .section-sm { padding: 44px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <nav class="nav" aria-label="Principal">
+        <a class="brand" href="#inicio" aria-label="JJM Agência de Viagens e Turismo">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-text">
+            <strong>JJM Agência de Viagens e Turismo</strong>
+            <span>Agência de viagens & turismo</span>
+          </div>
+        </a>
+
+        <div class="nav-links" role="navigation" aria-label="Menu">
+          <a href="#inicio">Início</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </div>
+
+        <div class="nav-actions">
+          <a class="desktop-cta" href="#contato">Solicitar Orçamento</a>
+          <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobilePanel">
+            <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-panel" id="mobilePanel">
+        <div class="mobile-links">
+          <a href="#inicio">Início</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#por-que">Por que escolher</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-shell reveal">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <span class="eyebrow">✦ Viagens corporativas • turismo • atendimento personalizado</span>
+              <h1>Viaje com Segurança, Conforto e Confiança com a JJM Agência de Viagens e Turismo.</h1>
+              <p>Especialistas em vistos, bilhetes, reservas e pacotes turísticos personalizados para Angola e o mundo. Atendimento ágil, elegante e feito para quem valoriza tranquilidade em cada etapa da jornada.</p>
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#orcamento">Solicitar Orçamento</a>
+                <a class="btn btn-secondary" href="https://wa.me/244941836307" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+              </div>
+            </div>
+
+            <aside class="hero-panel" aria-label="Resumo da empresa">
+              <div class="panel-top">
+                <div class="panel-badge">Atendimento premium</div>
+                <div class="panel-badge">100% personalizado</div>
+              </div>
+              <div class="travel-card">
+                <div class="travel-stat">
+                  <strong>JJM</strong>
+                  <span>Conectando você ao mundo com elegância, agilidade e confiança.</span>
+                </div>
+                <div class="mini-list">
+                  <div class="mini-item"><span class="mini-dot"></span> Vistos, reservas e bilhetes para destinos nacionais e internacionais</div>
+                  <div class="mini-item"><span class="mini-dot"></span> Soluções para famílias, empresas e viajantes frequentes</div>
+                  <div class="mini-item"><span class="mini-dot"></span> Suporte de ponta a ponta, do planejamento ao destino</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Quem Somos</span>
+          <h2 class="section-title">Experiência, confiança e atendimento feito à medida.</h2>
+          <p class="section-copy">A JJM Agência de Viagens e Turismo é especializada em serviços de viagem personalizados, confiáveis e de classe mundial. De viagens de negócios a escapadelas de lazer, cuidamos de cada detalhe com precisão e dedicação.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-main reveal">
+            <p class="section-copy">Construímos cada viagem com visão profissional, atenção aos detalhes e suporte dedicado. O nosso objetivo é simplificar a sua jornada, proteger o seu tempo e elevar a sua experiência do primeiro contacto até o regresso para casa.</p>
+            <div class="feature-grid">
+              <div class="feature">
+                <strong>Atendimento Personalizado</strong>
+                <span>Escutamos a sua necessidade e criamos uma proposta adequada ao seu perfil.</span>
+              </div>
+              <div class="feature">
+                <strong>Processos Rápidos</strong>
+                <span>Fluxo ágil para orçamentos, reservas, emissões e acompanhamento.</span>
+              </div>
+              <div class="feature">
+                <strong>Segurança e Confiança</strong>
+                <span>Comunicação clara, apoio profissional e experiência em cada etapa.</span>
+              </div>
+              <div class="feature">
+                <strong>Serviços Internacionais</strong>
+                <span>Soluções para Angola e outros destinos ao redor do mundo.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card about-side reveal">
+            <h3>Uma agência com postura internacional.</h3>
+            <p>Unimos sofisticação visual, serviço sério e uma experiência acolhedora para famílias, empresas e viajantes que procuram tranquilidade e resultados.</p>
+            <div class="travel-card" style="margin-top: 12px;">
+              <div class="travel-stat"><strong>Luxo acessível</strong><span>Elegância sem excesso, eficiência sem complicação.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm" id="servicos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Nossos Serviços</span>
+          <h2 class="section-title">Tudo o que precisa para viajar com tranquilidade.</h2>
+          <p class="section-copy">Cada serviço foi pensado para simplificar o caminho e entregar conforto, previsibilidade e assistência profissional.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="icon-bubble">🛂</div><h3>Emissão de Vistos</h3><p>Orientação e apoio para vários países do mundo, com acompanhamento dedicado.</p></article>
+          <article class="service-card reveal"><div class="icon-bubble">✈️</div><h3>Bilhetes Aéreos</h3><p>Passagens nacionais e internacionais com foco em custo-benefício e agilidade.</p></article>
+          <article class="service-card reveal"><div class="icon-bubble">🚌</div><h3>Bilhetes Terrestres</h3><p>Emissão de bilhetes terrestres Macon e apoio na organização da viagem.</p></article>
+          <article class="service-card reveal"><div class="icon-bubble">🛡️</div><h3>Seguros de Viagem e Automóveis</h3><p>Proteção para viajar com mais segurança, confiança e tranquilidade.</p></article>
+          <article class="service-card reveal"><div class="icon-bubble">🏨</div><h3>Reservas de Hotéis</h3><p>Hospedagem alinhada ao seu perfil, orçamento e objetivo da viagem.</p></article>
+          <article class="service-card reveal"><div class="icon-bubble">🚗</div><h3>Aluguer de Viaturas</h3><p>Mobilidade confortável para negócios, turismo e deslocações privadas.</p></article>
+          <article class="service-card reveal"><div class="icon-bubble">🛬</div><h3>Transfers de Aeroporto</h3><p>Receção e transporte organizados para uma chegada sem stress.</p></article>
+          <article class="service-card reveal"><div class="icon-bubble">🌍</div><h3>Pacotes Turísticos Personalizados</h3><p>Experiências sob medida para lazer, família, grupo ou empresa.</p></article>
+        </div>
+
+        <div class="services-note reveal">Atendimento nacional e internacional com padrão de agência de classe mundial.</div>
+      </div>
+    </section>
+
+    <section class="section" id="por-que">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Por que escolher a JJM?</span>
+          <h2 class="section-title">Profissionalismo que transforma viagem em experiência.</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card reveal"><div class="check">✓</div><div><h3>Profissionais dedicados e experientes</h3><p>Atuação séria, cuidadosa e preparada para responder com segurança.</p></div></div>
+          <div class="benefit-card reveal"><div class="check">✓</div><div><h3>Atendimento rápido e humanizado</h3><p>Respostas claras, comunicação direta e acompanhamento próximo.</p></div></div>
+          <div class="benefit-card reveal"><div class="check">✓</div><div><h3>Soluções completas em turismo</h3><p>Do visto ao hotel, reunimos tudo num único ponto de apoio.</p></div></div>
+          <div class="benefit-card reveal"><div class="check">✓</div><div><h3>Assistência do planeamento ao destino</h3><p>Suporte antes, durante e após a sua viagem.</p></div></div>
+          <div class="benefit-card reveal"><div class="check">✓</div><div><h3>Serviços nacionais e internacionais</h3><p>Atendimento pensado para Angola e para o mundo.</p></div></div>
+          <div class="benefit-card reveal"><div class="check">✓</div><div><h3>Segurança e confiança</h3><p>Uma experiência profissional que transmite tranquilidade real.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm" id="como-funciona">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Como Funciona</span>
+          <h2 class="section-title">Um processo simples, elegante e sem complicações.</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal"><span class="step-index">1</span><h3>Cliente entra em contato</h3><p>O primeiro passo é simples: falar connosco pelo WhatsApp, formulário ou contacto direto.</p></article>
+          <article class="step-card reveal"><span class="step-index">2</span><h3>Entendemos o destino e a necessidade</h3><p>Analisamos o objetivo da viagem, datas, orçamento e preferências.</p></article>
+          <article class="step-card reveal"><span class="step-index">3</span><h3>Montamos a proposta personalizada</h3><p>Criamos a melhor solução com foco em conforto, valor e segurança.</p></article>
+          <article class="step-card reveal"><span class="step-index">4</span><h3>Suporte até a conclusão</h3><p>Acompanhamos o cliente até tudo estar concluído e organizado.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Indicadores">
+      <div class="container">
+        <div class="stats-grid">
+          <article class="stat-card reveal"><span class="stat-number" data-target="1200">0</span><h3>Clientes Atendidos</h3><p>Experiência acumulada em atendimento e organização de viagens.</p></article>
+          <article class="stat-card reveal"><span class="stat-number" data-target="85">0</span><h3>Destinos Disponíveis</h3><p>Opções nacionais e internacionais para diferentes perfis.</p></article>
+          <article class="stat-card reveal"><span class="stat-number" data-target="40">0</span><h3>Parceiros Internacionais</h3><p>Rede de apoio para ampliar possibilidades e confiança.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Depoimentos</span>
+          <h2 class="section-title">A confiança também se vê nas palavras de quem já viajou connosco.</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <span class="quote">“</span>
+            <p>A JJM resolveu tudo com rapidez e educação. O atendimento foi muito profissional do início ao fim.</p>
+            <div class="testimonial-meta">Cliente Corporativo<span class="testimonial-role">Viagem de negócios</span></div>
+          </article>
+          <article class="testimonial-card reveal">
+            <span class="quote">“</span>
+            <p>Viajar com a nossa família tornou-se muito mais tranquilo. Recebemos apoio claro e personalizado.</p>
+            <div class="testimonial-meta">Família Satisfeita<span class="testimonial-role">Pacote turístico</span></div>
+          </article>
+          <article class="testimonial-card reveal">
+            <span class="quote">“</span>
+            <p>Gostei da seriedade e da atenção aos detalhes. Sentimos segurança em cada etapa do processo.</p>
+            <div class="testimonial-meta">Viajante Frequente<span class="testimonial-role">Bilhetes e reservas</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Fale Conosco</span>
+          <h2 class="section-title">Contacto rápido, atendimento direto e resposta ágil.</h2>
+          <p class="section-copy">Escolha o contacto da equipa, peça o seu orçamento ou envie a sua parceria. Estamos prontos para atender com precisão e cordialidade.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <h3>Contatos oficiais</h3>
+            <p>Fale com a nossa equipa diretamente pelos números abaixo.</p>
+            <div class="contact-list">
+              <div class="contact-row">
+                <div><strong>Sra. Brena Sawime</strong><br><span>+244 941 836 307</span></div>
+                <a class="wa-btn" href="https://wa.me/244941836307" target="_blank" rel="noopener noreferrer">WhatsApp Brena</a>
+              </div>
+              <div class="contact-row">
+                <div><strong>Sra. Constância Maxima</strong><br><span>+244 930 095 718</span></div>
+                <a class="wa-btn" href="https://wa.me/244930095718" target="_blank" rel="noopener noreferrer">WhatsApp Constância</a>
+              </div>
+              <div class="contact-row">
+                <div><strong>Sr. Jose Manuel</strong><br><span>+244 926 632 039</span></div>
+                <a class="wa-btn" href="https://wa.me/244926632039" target="_blank" rel="noopener noreferrer">WhatsApp Jose Manuel</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card reveal" id="orcamento">
+            <h3>Formulário de Orçamento</h3>
+            <p>Preencha os dados e envie o seu pedido. A resposta será simulada com validação básica no navegador.</p>
+            <form id="quoteForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Nome</label>
+                  <input id="name" name="name" type="text" placeholder="Seu nome completo" />
+                </div>
+                <div class="field">
+                  <label for="phone">Telefone/WhatsApp</label>
+                  <input id="phone" name="phone" type="tel" placeholder="Ex.: +244 9xx xxx xxx" />
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="seuemail@dominio.com" />
+                </div>
+                <div class="field">
+                  <label for="service">Tipo de serviço</label>
+                  <select id="service" name="service">
+                    <option value="">Selecione</option>
+                    <option>Emissão de Vistos</option>
+                    <option>Bilhetes Aéreos</option>
+                    <option>Bilhetes Terrestres</option>
+                    <option>Seguros de Viagem e Automóveis</option>
+                    <option>Reservas de Hotéis</option>
+                    <option>Aluguer de Viaturas</option>
+                    <option>Transfers de Aeroporto</option>
+                    <option>Pacotes Turísticos Personalizados</option>
+                    <option>Parceria Empresarial</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="message">Mensagem</label>
+                  <textarea id="message" name="message" placeholder="Descreva a sua viagem, destino, datas e detalhes importantes."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Solicitar Orçamento</button>
+                <a class="btn btn-secondary" href="https://wa.me/244941836307" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+              </div>
+
+              <div class="success-message" id="successMessage">Mensagem enviada com sucesso. A JJM entrará em contacto em breve.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="glass-card reveal" style="padding: 28px; background: linear-gradient(135deg, rgba(17,51,90,.96), rgba(43,87,151,.92)); color: #fff;">
+          <h2 class="section-title" style="color:#fff; margin-bottom: 14px;">Aguardamos com expectativa a oportunidade de servi-los e estabelecer uma parceria duradoura baseada na confiança e satisfação.</h2>
+          <p class="section-copy" style="color: rgba(255,255,255,.86); margin:0;">JJM Agência de Viagens e Turismo</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>JJM Agência de Viagens e Turismo</h3>
+          <p>Conectando você ao mundo.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Links rápidos</h4>
+          <div class="footer-links">
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#por-que">Por que escolher</a>
+            <a href="#contato">Contato</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Redes sociais</h4>
+          <div class="socials" aria-label="Redes sociais">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">◎</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="WhatsApp">wa</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <small>© <span id="year"></span> JJM Agência de Viagens e Turismo. Todos os direitos reservados.</small>
+        <small>Atendimento com foco em confiança, luxo acessível e segurança.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobilePanel = document.getElementById('mobilePanel');
+    const yearEl = document.getElementById('year');
+    const form = document.getElementById('quoteForm');
+    const successMessage = document.getElementById('successMessage');
+    const revealEls = document.querySelectorAll('.reveal');
+    const counters = document.querySelectorAll('.stat-number');
+
+    yearEl.textContent = new Date().getFullYear();
+
+    menuBtn?.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobilePanel.classList.toggle('open');
+    });
+
+    mobilePanel?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobilePanel.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 1300;
+        const start = performance.now();
+
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const value = Math.floor(progress * target);
+          el.textContent = value.toLocaleString('pt-BR');
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+        countObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => countObserver.observe(counter));
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function showError(input) {
+      input.style.borderColor = '#E35D6A';
+      input.style.boxShadow = '0 0 0 4px rgba(227, 93, 106, .10)';
+    }
+
+    function clearError(input) {
+      input.style.borderColor = '';
+      input.style.boxShadow = '';
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      successMessage.style.display = 'none';
+
+      const name = document.getElementById('name');
+      const phone = document.getElementById('phone');
+      const email = document.getElementById('email');
+      const service = document.getElementById('service');
+      const message = document.getElementById('message');
+
+      const fields = [name, phone, email, service, message];
+      fields.forEach(clearError);
+
+      let valid = true;
+      if (!name.value.trim()) { showError(name); valid = false; }
+      if (!phone.value.trim()) { showError(phone); valid = false; }
+      if (!email.value.trim() || !isValidEmail(email.value.trim())) { showError(email); valid = false; }
+      if (!service.value.trim()) { showError(service); valid = false; }
+      if (!message.value.trim() || message.value.trim().length < 10) { showError(message); valid = false; }
+
+      if (!valid) {
+        successMessage.textContent = 'Revise os campos destacados e tente novamente.';
+        successMessage.style.display = 'block';
+        successMessage.style.background = 'rgba(227, 93, 106, 0.10)';
+        successMessage.style.borderColor = 'rgba(227, 93, 106, 0.18)';
+        successMessage.style.color = '#8A1F2B';
+        return;
+      }
+
+      form.reset();
+      successMessage.textContent = 'Mensagem enviada com sucesso. A JJM entrará em contacto em breve.';
+      successMessage.style.display = 'block';
+      successMessage.style.background = 'rgba(15, 193, 92, 0.1)';
+      successMessage.style.borderColor = 'rgba(15, 193, 92, 0.18)';
+      successMessage.style.color = '#0A6A34';
+
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+      }, 6000);
+    });
+  </script>
+</body>
+</html>
